@@ -149,4 +149,33 @@
       }
     });
   }
+
+  // 8. Discord DM links — copy username & show toast while opening Discord
+  const toastEl = document.getElementById('discord-toast');
+  let toastTimer = null;
+
+  function showToast(message) {
+    if (!toastEl) return;
+    toastEl.textContent = message;
+    toastEl.classList.add('is-visible');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      toastEl.classList.remove('is-visible');
+    }, 3600);
+  }
+
+  document.querySelectorAll('[data-discord]').forEach((link) => {
+    link.addEventListener('click', () => {
+      const handle = link.dataset.discord || 'amthe_mikey';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(handle).then(() => {
+          showToast(`Copied Discord username "${handle}" — opening Discord…`);
+        }).catch(() => {
+          showToast(`Discord username: ${handle} — opening Discord…`);
+        });
+      } else {
+        showToast(`Discord username: ${handle} — opening Discord…`);
+      }
+    });
+  });
 })();
