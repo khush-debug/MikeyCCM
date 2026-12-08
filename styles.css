@@ -226,7 +226,7 @@ header {
   align-items: center;
 }
 
-.nav > a, .pill, small, .meta, button, .ticker, summary, .badge-status {
+.nav > a, .pill, small, .meta, button, summary, .badge-status {
   font: 700 0.76rem/1.4 ui-monospace, Menlo, monospace;
   letter-spacing: 0.07em;
   text-transform: uppercase;
@@ -509,18 +509,23 @@ figcaption strong {
 /* Infinite Smooth Marquee Ticker */
 .ticker-wrap {
   overflow: hidden;
-  background: #eeeae1;
-  color: #1b1a19;
-  padding: 13px 0;
-  border-bottom: 1px solid var(--border);
+  background: transparent;
+  color: var(--text);
+  padding: clamp(22px, 3vw, 38px) 0;
+  border: none;
 }
 
 .ticker {
   display: flex;
   width: max-content;
   white-space: nowrap;
-  font-style: italic;
-  animation: marquee 26s linear infinite;
+  font-family: 'Arial Black', 'Helvetica Neue', Arial, sans-serif;
+  font-weight: 950;
+  font-size: clamp(2rem, 4.4vw, 4.2rem);
+  letter-spacing: -0.05em;
+  line-height: 1;
+  text-transform: uppercase;
+  animation: marquee 24s linear infinite;
 }
 
 .ticker-wrap:hover .ticker {
@@ -528,14 +533,16 @@ figcaption strong {
 }
 
 .ticker span {
-  padding-right: 28px;
+  padding-right: 40px;
 }
 
 .ticker span::before {
   content: '✦';
-  color: #a42b26;
-  margin-right: 28px;
+  color: var(--accent);
+  margin-right: 40px;
   font-style: normal;
+  font-size: 0.72em;
+  vertical-align: middle;
 }
 
 @keyframes marquee {
