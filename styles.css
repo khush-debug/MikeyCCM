@@ -180,6 +180,13 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   z-index: 1;
   text-align: center;
   padding: 0 24px;
+  transition: transform 0.65s var(--ease-curtain), opacity 0.45s ease;
+  will-change: transform, opacity;
+}
+
+.intro-curtain.is-done .intro-center {
+  transform: scale(0.76);
+  opacity: 0;
 }
 
 .intro-brand {
@@ -191,6 +198,15 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   letter-spacing: -0.07em;
   line-height: 0.95;
   overflow: hidden;
+  transform: scale(1.26);
+  transform-origin: center;
+  animation: brandZoomOut 1.45s var(--ease-out-expo) forwards;
+  will-change: transform;
+}
+
+@keyframes brandZoomOut {
+  from { transform: scale(1.26); }
+  to { transform: scale(1); }
 }
 
 .intro-brand .char {
