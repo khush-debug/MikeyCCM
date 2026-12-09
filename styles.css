@@ -99,16 +99,32 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   display: grid;
   place-items: center;
   overflow: hidden;
+  border-radius: 0;
   background:
     radial-gradient(circle at 50% 50%, rgba(235, 81, 70, 0.08), transparent 55%),
     repeating-conic-gradient(from 0deg at 50% 50%, #0e0e11 0 1deg, #09090b 1deg 15deg);
-  transition: transform 0.95s var(--ease-curtain), opacity 0.6s ease;
-  will-change: transform;
+  transform-origin: center center;
+  transition: transform 0.95s var(--ease-curtain), opacity 0.75s ease 0.12s, border-radius 0.7s ease;
+  will-change: transform, opacity;
 }
 
 .intro-curtain.is-done {
-  transform: translateY(-100%);
+  transform: scale(0.68);
+  border-radius: 28px;
+  opacity: 0;
   pointer-events: none;
+}
+
+main {
+  transform: scale(1.06);
+  opacity: 0;
+  transform-origin: center 18vh;
+  transition: transform 0.95s var(--ease-out-expo), opacity 0.7s ease;
+}
+
+body.is-ready main {
+  transform: scale(1);
+  opacity: 1;
 }
 
 .intro-ripples {
@@ -152,14 +168,14 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 
 @keyframes smoothRipple {
   0% {
-    transform: scale(0.15);
+    transform: scale(0.1);
     opacity: 0;
   }
   18% {
-    opacity: 0.72;
+    opacity: 0.75;
   }
   100% {
-    transform: scale(3.1);
+    transform: scale(4.6);
     opacity: 0;
   }
 }
@@ -194,18 +210,18 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   align-items: flex-start;
   font-family: 'Arial Black', 'Helvetica Neue', Arial, sans-serif;
   font-weight: 950;
-  font-size: clamp(3.2rem, 10vw, 8.5rem);
+  font-size: clamp(3.6rem, 11vw, 9.5rem);
   letter-spacing: -0.07em;
   line-height: 0.95;
   overflow: hidden;
-  transform: scale(1.26);
+  transform: scale(1.65);
   transform-origin: center;
-  animation: brandZoomOut 1.45s var(--ease-out-expo) forwards;
+  animation: brandZoomOut 1.55s var(--ease-out-expo) forwards;
   will-change: transform;
 }
 
 @keyframes brandZoomOut {
-  from { transform: scale(1.26); }
+  from { transform: scale(1.65); }
   to { transform: scale(1); }
 }
 
@@ -1151,7 +1167,7 @@ details[open] summary::after { content: '−'; }
   html { scroll-behavior: auto; }
   .intro-curtain { display: none; }
   .ticker { animation: none; }
-  [data-reveal], .line-mask > span, .lede, .actions, .portrait {
+  [data-reveal], .line-mask > span, .lede, .actions, .portrait, main {
     opacity: 1 !important;
     transform: none !important;
     transition: none !important;
