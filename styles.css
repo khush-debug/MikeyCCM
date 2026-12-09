@@ -633,7 +633,8 @@ article:hover {
 .cover {
   display: block;
   width: 100%;
-  height: clamp(135px, 12.5vw, 210px);
+  aspect-ratio: 16 / 9;
+  height: auto;
   object-fit: cover;
   transition: transform 0.6s var(--ease-out-expo);
 }
