@@ -509,11 +509,19 @@ body.is-ready .lede {
 }
 
 .actions {
-  margin-top: 26px;
+  margin-top: 34px;
+  gap: 18px;
   flex-wrap: wrap;
   opacity: 0;
   transform: translateY(16px);
   transition: opacity 0.7s ease 0.42s, transform 0.7s var(--ease-out-expo) 0.42s;
+}
+
+.actions .pill {
+  padding: clamp(18px, 2vw, 26px) clamp(32px, 3.2vw, 44px);
+  font-size: clamp(1.05rem, 1.55vw, 1.48rem);
+  border-radius: 999px;
+  gap: 14px;
 }
 
 body.is-ready .actions {
