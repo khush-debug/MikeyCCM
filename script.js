@@ -17,7 +17,7 @@
   // 1. Opening Curtain Progress Counter (0 -> 100%)
   if (curtain && !reducedMotion) {
     let progress = 0;
-    const duration = 1350;
+    const duration = 1750;
     const start = performance.now();
 
     function tick(now) {

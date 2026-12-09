@@ -98,6 +98,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   z-index: 9000;
   display: grid;
   place-items: center;
+  overflow: hidden;
   background:
     radial-gradient(circle at 50% 50%, rgba(235, 81, 70, 0.08), transparent 55%),
     repeating-conic-gradient(from 0deg at 50% 50%, #0e0e11 0 1deg, #09090b 1deg 15deg);
@@ -110,7 +111,73 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   pointer-events: none;
 }
 
+.intro-ripples {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.intro-glow {
+  position: absolute;
+  width: clamp(220px, 34vw, 460px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(235, 81, 70, 0.22) 0%, rgba(235, 81, 70, 0.05) 45%, transparent 72%);
+  filter: blur(18px);
+  animation: introGlowPulse 2.4s ease-in-out infinite;
+}
+
+.intro-ripples .ripple {
+  position: absolute;
+  width: clamp(180px, 28vw, 380px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid rgba(245, 244, 239, 0.2);
+  box-shadow:
+    0 0 28px rgba(235, 81, 70, 0.16),
+    inset 0 0 24px rgba(235, 81, 70, 0.08);
+  opacity: 0;
+  transform: scale(0.15);
+  animation: smoothRipple 2.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  will-change: transform, opacity;
+}
+
+.intro-ripples .r1 { animation-delay: 0s; border-color: rgba(235, 81, 70, 0.38); }
+.intro-ripples .r2 { animation-delay: 0.45s; }
+.intro-ripples .r3 { animation-delay: 0.9s; border-color: rgba(235, 81, 70, 0.28); }
+.intro-ripples .r4 { animation-delay: 1.35s; }
+
+@keyframes smoothRipple {
+  0% {
+    transform: scale(0.15);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.72;
+  }
+  100% {
+    transform: scale(3.1);
+    opacity: 0;
+  }
+}
+
+@keyframes introGlowPulse {
+  0%, 100% {
+    transform: scale(0.9);
+    opacity: 0.55;
+  }
+  50% {
+    transform: scale(1.22);
+    opacity: 1;
+  }
+}
+
 .intro-center {
+  position: relative;
+  z-index: 1;
   text-align: center;
   padding: 0 24px;
 }
