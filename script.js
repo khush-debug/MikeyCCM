@@ -168,14 +168,9 @@
     link.addEventListener('click', () => {
       const handle = link.dataset.discord || 'amthe_mikey';
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(handle).then(() => {
-          showToast(`Copied Discord username "${handle}" — opening Discord…`);
-        }).catch(() => {
-          showToast(`Discord username: ${handle} — opening Discord…`);
-        });
-      } else {
-        showToast(`Discord username: ${handle} — opening Discord…`);
+        navigator.clipboard.writeText(handle).catch(() => {});
       }
+      showToast(`Opening Mikey's Discord (@${handle})…`);
     });
   });
 })();
